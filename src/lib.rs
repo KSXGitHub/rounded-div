@@ -54,7 +54,7 @@ macro_rules! unsigned_div_fn {
         pub const fn $name(dividend: $data, divisor: $data) -> $data {
             let quotient = dividend / divisor;
             let remainder = dividend % divisor;
-            quotient + (remainder << 1 >= divisor) as $data
+            quotient + (remainder > (divisor - 1) / 2) as $data
         }
 
         aliases!($name -> $data);
