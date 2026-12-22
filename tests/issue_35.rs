@@ -16,8 +16,9 @@ test_unsigned!(u64);
 test_unsigned!(u128);
 test_unsigned!(usize);
 
+/// Link: <https://github.com/KSXGitHub/rounded-div/pull/35>
 #[test]
-fn ties_round_up() {
+fn issue_35() {
     assert_eq!(rounded_div::u32(58, 4), 15);
     assert_eq!(rounded_div::u32(u32::MAX / 2, u32::MAX - 1), 1);
 }
